@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архитектура Древней Греции</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a08;--gold:#c9a227;--gold-l:#e8c96a;--gold-d:#8a6d1f;--txt:#e8e0d0;--dim:#b8ad99;--line:rgba(201,162,39,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.7;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--gold);z-index:100;transition:width .1s}
+.meander{height:24px;background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 8px,var(--gold) 8px 12px,transparent 12px 16px,var(--gold) 16px 18px,transparent 18px 24px);opacity:.6}
+header.hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+header.hero .bg{position:absolute;inset:0;background:linear-gradient(rgba(12,10,8,.7),rgba(12,10,8,.85)),url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80') center/cover;z-index:-1}
+.hero-kicker{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.4em;color:var(--gold-l);margin-bottom:20px}
+header.hero h1{font-size:clamp(36px,7vw,76px);line-height:1.1;margin-bottom:20px;background:linear-gradient(180deg,#fff,var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header.hero .sub{font-size:20px;color:var(--dim);font-style:italic;max-width:600px;margin:0 auto}
+nav.toc{max-width:800px;margin:40px auto;padding:0 20px}
+nav.toc .inner{background:#14110d;border:1px solid var(--line);padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+nav.toc h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-bottom:20px}
+nav.toc ol{list-style:none;counter-reset:toc}
+nav.toc li{counter-increment:toc;margin:12px 0;padding-left:40px;position:relative}
+nav.toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:12px}
+nav.toc a{color:var(--txt);text-decoration:none;font-size:20px;transition:color .3s}
+nav.toc a:hover{color:var(--gold-l)}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+section{padding:50px 0;border-bottom:1px solid var(--line)}
+h2{font-size:34px;line-height:1.2;margin-bottom:20px}
+h2 .num{display:block;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
+p{margin-bottom:18px;color:#d8cfbe}
+p.lead{font-size:21px;font-style:italic;border-left:2px solid var(--gold);padding-left:20px}
+b{color:var(--gold-l)}
+figure{margin:30px 0}
+figure .frame{padding:12px;background:#1a1610;border:1px solid var(--gold-d)}
+figure img{width:100%;display:block;border-radius:2px}
+figcaption{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}
+.fact{background:#14110d;border:1px solid var(--line);padding:16px;cursor:pointer}
+.fact b{display:block;font-size:26px;color:var(--gold-l)}
+.fact span{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--dim)}
+.fact .more{display:none;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold-l);margin-top:8px}
+.fact.open .more{display:block}
+blockquote{margin:30px 0;padding:24px;background:#14110d;border-left:3px solid var(--gold);font-size:20px;font-style:italic}
+blockquote footer{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold);margin-top:10px;text-transform:uppercase;letter-spacing:.2em}
+ul.points{list-style:none;margin:20px 0}
+ul.points li{padding-left:25px;position:relative;margin:10px 0}
+ul.points li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:6px}
+.gallery{position:relative;margin:30px 0;border:1px solid var(--gold-d);overflow:hidden}
+.gallery-track{display:flex;transition:transform .5s}
+.gallery-slide{min-width:100%;position:relative}
+.gallery-slide img{width:100%;height:320px;object-fit:cover;display:block}
+.gallery-slide .cap{position:absolute;bottom:0;left:0;right:0;padding:30px 20px 12px;background:linear-gradient(transparent,#000);font-family:'Montserrat',sans-serif;font-size:12px}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.7);color:var(--gold);font-size:20px;cursor:pointer}
+.gallery-nav.prev{left:10px}.gallery-nav.next{right:10px}
+.gallery-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.gallery-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer}
+.gallery-dots button.active{background:var(--gold)}
+#toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#14110d;color:var(--gold);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+#toTop.show{opacity:1;pointer-events:auto}
+footer.site{text-align:center;padding:40px 20px;border-top:1px solid var(--gold-d);font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="bg"></div>
+  <div>
+    <div class="hero-kicker">ΑΡΧΙΤΕΚΤΟΝΙΚΗ · ΑΝΤΙΚΟΤΗΤΑ</div>
+    <h1>Архитектура Древней Греции</h1>
+    <p class="sub">Как камень научился мыслить. Ордера, Парфенон, Эрехтейон и театр в Эпидавре.</p>
+  </div>
+</header>
+
+<div class="meander"></div>
+
+<nav class="toc">
+  <div class="inner">
+    <h3>СОДЕРЖАНИЕ</h3>
+    <ol>
+      <li><a href="#idea">Храм как скульптура</a></li>
+      <li><a href="#doric">Дорический ордер</a></li>
+      <li><a href="#parthenon">Парфенон</a></li>
+      <li><a href="#erechtheion">Эрехтейон</a></li>
+      <li><a href="#theatre">Театр в Эпидавре</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+<section id="idea">
+  <h2><span class="num">01</span>Храм как скульптура, а не как дом</h2>
+  <p class="lead">Греческий храм никогда не был местом для собраний верующих. Внутрь пускали только жрецов, а народ собирался снаружи, вокруг.</p>
+  <p>Архитектура работала на внешний эффект: храм должен был быть красивым объектом, который видно с любой точки. Греки строили храм как статую — колонны, фронтоны, метопы подчинялись логике пластического образа.</p>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Акрополь"></div><figcaption>Афинский Акрополь — эталон античной архитектуры</figcaption></figure>
+</section>
+
+<section id="doric">
+  <h2><span class="num">02</span>Дорический ордер: суровая геометрия</h2>
+  <p>Самый древний и узнаваемый греческий ордер — дорический. Его прообразом были деревянные конструкции: колонны когда-то были стволами деревьев, а антаблемент — балками.</p>
+  <ul class="points">
+    <li><b>Колонна без базы.</b> Стоит прямо на стилобате, как нога на земле.</li>
+    <li><b>Каннелюры с острыми гранями.</b> Создают ощущение напряжённой вертикали.</li>
+    <li><b>Капитель простая:</b> эхин и абак, без завитков и листьев.</li>
+    <li><b>Фриз чередует триглифы и метопы.</b> Триглифы — торцы балок, метопы — место для скульптуры.</li>
+  </ul>
+  <p>Лучший образец — храм Зевса в Олимпии (470–456 до н. э.). Внутри стояла 12-метровая статуя Зевса из золота и слоновой кости работы Фидия.</p>
+  <div class="facts">
+    <div class="fact"><b>470–456</b><span>годы до н. э.</span><div class="more">Храм Зевса в Олимпии, архитектор Либон</div></div>
+    <div class="fact"><b>10,51 м</b><span>высота колонн</span><div class="more">Почти равны колоннам Парфенона</div></div>
+    <div class="fact"><b>12 м</b><span>статуя Зевса</span><div class="more">Работа Фидия</div></div>
+  </div>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&w=1000&q=80" alt="Храм Зевса"></div><figcaption>Руины храма Зевса в Олимпии</figcaption></figure>
+</section>
+
+<section id="parthenon">
+  <h2><span class="num">03</span>Парфенон: совершенство, которое невозможно повторить</h2>
+  <p>Парфенон на афинском Акрополе — вершина дорического стиля. Построен в 447–438 годах до н. э. Иктином и Калликратом при участии Фидия.</p>
+  <blockquote>Парфенон почти не имеет прямых линий. Колонны слегка наклонены внутрь, стилобат имеет едва заметную кривизну — оптические поправки, компенсирующие искажения зрения.<footer>Принцип оптических поправок</footer></blockquote>
+  <p>В 1687 году во время осады Афин в храме взорвался пороховой склад, и Парфенон превратился в руину. Но даже руина остаётся эталоном.</p>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Парфенон"></div><figcaption>Парфенон. Афинский Акрополь</figcaption></figure>
+</section>
+
+<section id="erechtheion">
+  <h2><span class="num">04</span>Эрехтейон: асимметрия как высший пилотаж</h2>
+  <p>Если Парфенон — симметрия и мощь, то Эрехтейон (420–406 до н. э.) — изысканность и игра. Он посвящён Афине и Посейдону.</p>
+  <p>Самый знаменитый элемент — портик кариатид: вместо колонн крышу держат шесть женских фигур. Они кажутся лёгкими, но несут тяжесть антаблемента.</p>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1000&q=80" alt="Эрехтейон"></div><figcaption>Портик кариатид Эрехтейона</figcaption></figure>
+</section>
+
+<section id="theatre">
+  <h2><span class="num">05</span>Театр в Эпидавре: архитектура, которая слышит</h2>
+  <p>Театр в Эпидавре (340–330 до н. э.) — архитектурный инструмент. Он вмещал 13–14 тысяч зрителей.</p>
+  <p>Акустика такова, что с верхних рядов слышно, как актёр разрывает бумагу на сцене. Секрет — в планировке: орхестра — правильный круг диаметром 20 метров.</p>
+  <div class="facts">
+    <div class="fact"><b>13–14 тыс.</b><span>зрителей</span><div class="more">Вместимость театра</div></div>
+    <div class="fact"><b>20 м</b><span>диаметр орхестры</span><div class="more">Правильный круг в основании</div></div>
+    <div class="fact"><b>340–330</b><span>годы до н. э.</span><div class="more">Архитектор Поликлет Младший</div></div>
+  </div>
+  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="Театр"></div><figcaption>Театр в Эпидавре</figcaption></figure>
+</section>
+
+<section id="gallery">
+  <h2><span class="num">06</span>Галерея зданий Древней Греции</h2>
+  <p>Листайте слайдер — здесь собраны главные памятники греческой архитектуры.</p>
+  <div class="gallery">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Парфенон"><div class="cap">Парфенон · 447–438 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1000&q=80" alt="Эрехтейон"><div class="cap">Эрехтейон · 420–406 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&w=1000&q=80" alt="Храм Зевса"><div class="cap">Храм Зевса · 470–456 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="Театр в Эпидавре"><div class="cap">Театр в Эпидавре · 340–330 до н. э.</div></div>
+    </div>
+    <button class="gallery-nav prev" id="galleryPrev">‹</button>
+    <button class="gallery-nav next" id="galleryNext">›</button>
+  </div>
+  <div class="gallery-dots" id="galleryDots"></div>
+</section>
+</main>
+
+<footer class="site">
+  <p>ΑΡΧΙΤΕΚΤΟΝΙΚΗ ΤΗΣ ΑΡΧΑΙΑΣ ΕΛΛΑΔΑΣ</p>
+  <p style="margin-top:10px">Изображения — Unsplash · Свободные лицензии</p>
+</footer>
+
+<button id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(window.scrollY/h*100)+'%';
+});
+const btn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>btn.classList.toggle('show',window.scrollY>600));
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.querySelectorAll('.fact').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
+const track=document.getElementById('galleryTrack');
+const slides=track.querySelectorAll('.gallery-slide');
+const dots=document.getElementById('galleryDots');
+let cur=0;
+slides.forEach((_,i)=>{
+  const d=document.createElement('button');
+  if(i===0)d.classList.add('active');
+  d.addEventListener('click',()=>go(i));
+  dots.appendChild(d);
+});
+const dotEls=dots.querySelectorAll('button');
+function go(i){
+  cur=(i+slides.length)%slides.length;
+  track.style.transform=`translateX(-${cur*100}%)`;
+  dotEls.forEach((d,idx)=>d.classList.toggle('active',idx===cur));
+}
+document.getElementById('galleryPrev').addEventListener('click',()=>go(cur-1));
+document.getElementById('galleryNext').addEventListener('click',()=>go(cur+1));
+</script>
+</body>
+</html>
