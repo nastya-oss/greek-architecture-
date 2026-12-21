@@ -2,103 +2,114 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ΑΡΧΙΤΕΚΤΟΝΙΚΗ — Архитектура Древней Греции</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--black:#0c0a08;--dark:#14110d;--gold:#c9a227;--gold-light:#e8c96a;--gold-dark:#8a6d1f;--marble:#e8e0d0;--marble-dim:#b8ad99;--line:rgba(201,162,39,.25)}
+:root{--bg:#0c0a08;--gold:#c9a227;--gold-l:#e8c96a;--gold-d:#8a6d1f;--txt:#e8e0d0;--dim:#b8ad99;--line:rgba(201,162,39,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--marble);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.75;overflow-x:hidden}
-#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));z-index:100}
-.meander{height:24px;background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 8px,var(--gold) 8px 12px,transparent 12px 16px,var(--gold) 16px 18px,transparent 18px 24px);opacity:.6}
-.col{position:fixed;top:0;bottom:0;width:58px;z-index:40;pointer-events:none;background:linear-gradient(90deg,#1a1610,#2a2418 8%,#3d3424 20%,#4a3f2c 30%,#3d3424 40%,#2a2418 55%,#1a1610 70%,#2a2418 82%,#3d3424 92%,#1a1610)}
-.col.left{left:0;border-right:1px solid var(--gold-dark)}
-.col.right{right:0;border-left:1px solid var(--gold-dark)}
-.col::before,.col::after{content:"";position:absolute;left:-8px;right:-8px;height:50px;background:linear-gradient(180deg,#4a3f2c,#2a2418 50%,#1a1610);border:2px solid var(--gold-dark)}
-.col::before{top:0}.col::after{bottom:0}
-@media(max-width:1200px){.col{display:none}}
-header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-header.hero .bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.8) 0%,rgba(12,10,8,.35) 40%,rgba(12,10,8,.9) 100%),url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80') center/cover;z-index:-1}
-.hero-kicker{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-light);margin-bottom:24px}
-header.hero h1{font-size:clamp(38px,7vw,82px);line-height:1.05;font-weight:700;margin-bottom:24px;background:linear-gradient(180deg,#fff 0%,var(--marble) 50%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header.hero .sub{font-size:clamp(17px,2.3vw,22px);color:var(--marble-dim);font-style:italic;max-width:680px;margin:0 auto}
-.hero-divider{width:120px;height:2px;margin:32px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
-.hero-divider::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:14px;background:var(--black);padding:0 12px}
-.scroll-hint{margin-top:40px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);opacity:.8}
-nav.toc{max-width:900px;margin:0 auto;padding:50px 30px;position:relative;z-index:3}
-nav.toc .inner{background:linear-gradient(135deg,rgba(20,17,13,.95),rgba(30,25,18,.95));border:1px solid var(--line);padding:36px 40px;position:relative;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
-nav.toc .inner::before,nav.toc .inner::after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--gold)}
-nav.toc .inner::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
-nav.toc .inner::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
-nav.toc h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;text-align:center}
-nav.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 32px}
-nav.toc li{counter-increment:toc;position:relative;padding-left:44px}
-nav.toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:0;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold);padding-top:5px}
-nav.toc a{color:var(--marble);text-decoration:none;font-size:18px;display:block;padding:4px 0}
-nav.toc a:hover{color:var(--gold-light)}
-main{max-width:860px;margin:0 auto;padding:0 30px 80px;position:relative;z-index:2}
-section{padding:70px 0;position:relative}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700;margin-bottom:28px}
-h2 .num{display:block;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:12px}
-p{margin-bottom:22px;color:#d8cfbe}
-p.lead{font-size:22px;color:var(--marble);font-style:italic;border-left:2px solid var(--gold);padding-left:24px;margin-bottom:28px}
-b{color:var(--gold-light)}
-figure{margin:40px 0}
-figure .frame{padding:16px;background:linear-gradient(135deg,#2a2418 0%,#1a1610 50%,#2a2418 100%);border:1px solid var(--gold-dark);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
-figure img{width:100%;height:auto;display:block;border-radius:3px}
-figcaption{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--marble-dim);margin-top:16px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:32px 0}
-.fact{background:linear-gradient(135deg,rgba(30,25,18,.9),rgba(20,17,13,.9));border:1px solid var(--line);padding:22px 20px;cursor:pointer}
-.fact b{display:block;font-size:32px;color:var(--gold-light);margin-bottom:6px;font-weight:700}
-.fact span{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--marble-dim)}
-.fact .more{display:none;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold-light);margin-top:10px}
+body{background:var(--bg);color:var(--txt);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.7;overflow-x:hidden}
+.meander{height:24px;background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 8px,var(--gold) 8px 12px,transparent 12px 16px);opacity:.6}
+header.hero{position:relative;min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+header.hero .bg{position:absolute;inset:0;background:linear-gradient(rgba(12,10,8,.75),rgba(12,10,8,.88)),url('https://images.pexels.com/photos/1687352/pexels-photo-1687352.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;z-index:-1}
+.hero-kicker{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.4em;color:var(--gold-l);margin-bottom:20px}
+header.hero h1{font-size:clamp(34px,7vw,72px);line-height:1.1;margin-bottom:18px;background:linear-gradient(180deg,#fff,var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header.hero .sub{font-size:19px;color:var(--dim);font-style:italic;max-width:600px;margin:0 auto}
+nav.toc{max-width:800px;margin:30px auto;padding:0 20px}
+nav.toc .inner{background:#14110d;border:1px solid var(--line);padding:26px}
+nav.toc h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-bottom:16px}
+nav.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px}
+nav.toc li{counter-increment:toc;padding-left:36px;position:relative}
+nav.toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:12px}
+nav.toc a{color:var(--txt);text-decoration:none;font-size:18px}
+nav.toc a:hover{color:var(--gold-l)}
+main{max-width:860px;margin:0 auto;padding:0 20px 60px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:32px;line-height:1.2;margin-bottom:18px}
+h2 .num{display:block;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
+p{margin-bottom:16px;color:#d8cfbe}
+p.lead{font-size:20px;font-style:italic;border-left:2px solid var(--gold);padding-left:18px}
+b{color:var(--gold-l)}
+figure{margin:26px 0}
+figure .frame{padding:10px;background:#1a1610;border:1px solid var(--gold-d)}
+figure img{width:100%;display:block;border-radius:2px}
+figcaption{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.fact{background:#14110d;border:1px solid var(--line);padding:14px;cursor:pointer;transition:.2s}
+.fact:hover{border-color:var(--gold)}
+.fact b{display:block;font-size:24px;color:var(--gold-l)}
+.fact span{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--dim)}
+.fact .more{display:none;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold-l);margin-top:6px}
 .fact.open .more{display:block}
-blockquote{margin:44px 0;padding:40px 44px 36px;background:linear-gradient(135deg,rgba(30,25,18,.95),rgba(20,17,13,.95));border:1px solid var(--line);border-left:3px solid var(--gold);font-size:22px;font-style:italic;line-height:1.6}
-blockquote footer{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-top:20px}
-ul.points{list-style:none;padding:0;margin:28px 0}
-ul.points li{position:relative;padding-left:36px;margin:14px 0;color:#d8cfbe}
-ul.points li::before{content:"◆";position:absolute;left:0;top:6px;color:var(--gold);font-size:12px}
-.gallery{position:relative;margin:44px 0;border:1px solid var(--gold-dark);background:#0c0a08;overflow:hidden}
-.gallery-track{display:flex;transition:transform .7s}
+blockquote{margin:26px 0;padding:20px;background:#14110d;border-left:3px solid var(--gold);font-size:19px;font-style:italic}
+blockquote footer{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold);margin-top:8px;text-transform:uppercase;letter-spacing:.2em}
+ul.points{list-style:none;margin:18px 0}
+ul.points li{padding-left:24px;position:relative;margin:8px 0}
+ul.points li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:5px}
+.fun-fact{background:linear-gradient(135deg,rgba(30,25,18,.95),rgba(20,17,13,.95));border-left:3px solid var(--gold-l);padding:16px 20px;margin:22px 0;font-size:18px;position:relative;border-radius:0 4px 4px 0}
+.fun-fact::before{content:"◆";position:absolute;left:-15px;top:50%;transform:translateY(-50%);color:var(--gold-l);font-size:12px;background:var(--bg);padding:4px 0}
+.fun-fact b{display:block;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.timeline{background:#14110d;border:1px solid var(--line);padding:26px 20px;margin:26px 0;position:relative}
+.timeline h3{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:8px;text-transform:uppercase;text-align:center}
+.timeline p.hint{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim);margin-bottom:22px;text-align:center}
+.tl-track{position:relative;height:4px;background:var(--gold-d);border-radius:2px;margin:30px 10px 46px}
+.tl-fill{position:absolute;left:0;top:0;height:100%;background:var(--gold-l);border-radius:2px;width:0%}
+.tl-point{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);transform:translate(-50%,-50%);cursor:pointer;transition:.2s}
+.tl-point.active{background:var(--gold-l);box-shadow:0 0 12px var(--gold-l);transform:translate(-50%,-50%) scale(1.3)}
+.tl-slider{width:100%;margin:0;accent-color:var(--gold-l);cursor:pointer}
+.tl-card{background:rgba(0,0,0,.35);border:1px solid var(--gold-d);border-radius:6px;padding:18px 20px;margin-top:18px;min-height:110px}
+.tl-year{font-family:'Montserrat',sans-serif;font-size:22px;color:var(--gold-l);font-weight:600;margin-bottom:4px}
+.tl-title{font-size:22px;font-weight:700;margin-bottom:8px}
+.tl-desc{font-size:17px;color:#d8cfbe}
+.builder{background:#14110d;border:1px solid var(--line);padding:24px;margin:30px 0;text-align:center}
+.builder h3{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:8px;text-transform:uppercase}
+.builder p.hint{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim);margin-bottom:18px}
+.column-area{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:280px;justify-content:flex-end;padding:14px;border:1px dashed var(--gold-d);background:rgba(0,0,0,.3);border-radius:6px;margin-bottom:18px}
+.part{width:120px;height:48px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.08em;color:var(--gold-l);background:linear-gradient(135deg,#3d3424,#2a2418);border:1px solid var(--gold-d);border-radius:4px;cursor:grab;user-select:none;transition:.2s}
+.part.capital{height:56px;width:140px;border-radius:6px 6px 2px 2px}
+.part.shaft{height:130px;width:100px;background:repeating-linear-gradient(90deg,#3d3424 0 6px,#2a2418 6px 12px);writing-mode:vertical-rl}
+.part.base{height:44px;width:150px;border-radius:2px 2px 8px 8px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}
+.pool .part.placed{display:none}
+.column-area .part{cursor:default;width:140px}
+.column-area .part.shaft{height:130px;width:100px}
+.column-area .part.base{width:170px}
+.builder-status{font-family:'Montserrat',sans-serif;font-size:13px;color:var(--gold-l);min-height:24px}
+.builder-reset{margin-top:10px;padding:8px 18px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;border-radius:3px}
+.builder-reset:hover{background:var(--gold);color:var(--bg)}
+.gallery{position:relative;margin:26px 0;border:1px solid var(--gold-d);overflow:hidden}
+.gallery-track{display:flex;transition:transform .5s}
 .gallery-slide{min-width:100%;position:relative}
-.gallery-slide img{width:100%;height:460px;object-fit:cover;display:block}
-.gallery-slide .cap{position:absolute;bottom:0;left:0;right:0;padding:40px 30px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:'Montserrat',sans-serif;font-size:13px}
-.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(12,10,8,.7);color:var(--gold);font-size:20px;cursor:pointer}
-.gallery-nav.prev{left:20px}.gallery-nav.next{right:20px}
-.gallery-dots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.gallery-slide img{width:100%;height:300px;object-fit:cover;display:block}
+.gallery-slide .cap{position:absolute;bottom:0;left:0;right:0;padding:28px 18px 10px;background:linear-gradient(transparent,#000);font-family:'Montserrat',sans-serif;font-size:12px}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.7);color:var(--gold);font-size:18px;cursor:pointer}
+.gallery-nav.prev{left:8px}.gallery-nav.next{right:8px}
+.gallery-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
 .gallery-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer}
 .gallery-dots button.active{background:var(--gold)}
-#toTop{position:fixed;right:26px;bottom:26px;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 30% 30%,#2a2418,#14110d);color:var(--gold);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.4s;z-index:60}
+#toTop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#14110d;color:var(--gold);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:60}
 #toTop.show{opacity:1;pointer-events:auto}
-footer.site{background:linear-gradient(180deg,#0c0a08,#000);padding:60px 30px 50px;text-align:center;border-top:1px solid var(--gold-dark);font-family:'Montserrat',sans-serif;font-size:12px;color:var(--marble-dim)}
 </style>
 </head>
 <body>
-
-<div id="progress"></div>
-<div class="col left"></div>
-<div class="col right"></div>
-
+<div class="meander"></div>
 <header class="hero">
   <div class="bg"></div>
   <div>
     <div class="hero-kicker">ΑΡΧΙΤΕΚΤΟΝΙΚΗ · ΑΝΤΙΚΟΤΗΤΑ</div>
     <h1>Архитектура Древней Греции</h1>
     <p class="sub">Как камень научился мыслить. Ордера, Парфенон, Эрехтейон и театр в Эпидавре.</p>
-    <div class="hero-divider"></div>
-    <div class="scroll-hint">Листайте вниз</div>
   </div>
 </header>
-
-<div class="meander"></div>
-
 <nav class="toc">
   <div class="inner">
     <h3>СОДЕРЖАНИЕ</h3>
     <ol>
       <li><a href="#idea">Храм как скульптура</a></li>
       <li><a href="#doric">Дорический ордер</a></li>
+      <li><a href="#timeline">Таймлайн</a></li>
+      <li><a href="#build">Собери колонну</a></li>
       <li><a href="#parthenon">Парфенон</a></li>
       <li><a href="#erechtheion">Эрехтейон</a></li>
       <li><a href="#theatre">Театр в Эпидавре</a></li>
@@ -106,15 +117,14 @@ footer.site{background:linear-gradient(180deg,#0c0a08,#000);padding:60px 30px 50
     </ol>
   </div>
 </nav>
-
 <main>
 <section id="idea">
   <h2><span class="num">01</span>Храм как скульптура, а не как дом</h2>
   <p class="lead">Греческий храм никогда не был местом для собраний верующих. Внутрь пускали только жрецов, а народ собирался снаружи, вокруг.</p>
   <p>Архитектура работала на внешний эффект: храм должен был быть красивым объектом, который видно с любой точки. Греки строили храм как статую — колонны, фронтоны, метопы подчинялись логике пластического образа.</p>
-  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Акрополь"></div><figcaption>Афинский Акрополь — эталон античной архитектуры</figcaption></figure>
+  <div class="fun-fact"><b>Интересный факт</b>В Греции было построено более 500 храмов, но ни один не сохранился целиком — все дошли до нас в руинах или фрагментах.</div>
+  <figure><div class="frame"><img src="https://images.pexels.com/photos/1687352/pexels-photo-1687352.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Акрополь"></div><figcaption>Афинский Акрополь — эталон античной архитектуры</figcaption></figure>
 </section>
-
 <section id="doric">
   <h2><span class="num">02</span>Дорический ордер: суровая геометрия</h2>
   <p>Самый древний и узнаваемый греческий ордер — дорический. Его прообразом были деревянные конструкции: колонны когда-то были стволами деревьев, а антаблемент — балками.</p>
@@ -124,51 +134,77 @@ footer.site{background:linear-gradient(180deg,#0c0a08,#000);padding:60px 30px 50
     <li><b>Капитель простая:</b> эхин и абак, без завитков и листьев.</li>
     <li><b>Фриз чередует триглифы и метопы.</b> Триглифы — торцы балок, метопы — место для скульптуры.</li>
   </ul>
-  <p>Лучший образец — храм Зевса в Олимпии (470–456 до н. э.). Внутри стояла 12-метровая статуя Зевса из золота и слоновой кости работы Фидия.</p>
+  <div class="fun-fact"><b>Интересный факт</b>Дорические колонны имели неодинаковое число каннелюр. У Парфенона их 20, а у более ранних храмов — 16.</div>
   <div class="facts">
     <div class="fact"><b>470–456</b><span>годы до н. э.</span><div class="more">Храм Зевса в Олимпии, архитектор Либон</div></div>
     <div class="fact"><b>10,51 м</b><span>высота колонн</span><div class="more">Почти равны колоннам Парфенона</div></div>
     <div class="fact"><b>12 м</b><span>статуя Зевса</span><div class="more">Работа Фидия</div></div>
   </div>
-  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&w=1000&q=80" alt="Храм Зевса"></div><figcaption>Руины храма Зевса в Олимпии</figcaption></figure>
+  <figure><div class="frame"><img src="https://images.pexels.com/photos/16281975/pexels-photo-16281975.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Храм Зевса"></div><figcaption>Руины храма Зевса в Олимпии</figcaption></figure>
 </section>
-
+<section id="timeline">
+  <h2><span class="num">03</span>Таймлайн: главные постройки</h2>
+  <p>Подвигай ползунок — и увидишь, как менялась греческая архитектура от архаики до эпохи Александра Македонского.</p>
+  <div class="timeline">
+    <h3>Хронология</h3>
+    <p class="hint">Двигай ползунок или нажимай на точки</p>
+    <div class="tl-track" id="tlTrack"><div class="tl-fill" id="tlFill"></div></div>
+    <input type="range" min="0" max="3" value="0" step="1" class="tl-slider" id="tlSlider" aria-label="Таймлайн">
+    <div class="tl-card" id="tlCard"></div>
+  </div>
+</section>
+<section id="build">
+  <h2><span class="num">04</span>Интерактив: собери дорическую колонну</h2>
+  <p>Перетащи детали колонны в нужном порядке: сверху — капитель, посередине — ствол с каннелюрами, снизу — база. На телефоне просто нажимай на деталь.</p>
+  <div class="builder">
+    <h3>Сборка колонны</h3>
+    <p class="hint">Перетащи или нажми на каждую часть</p>
+    <div class="column-area" id="columnArea"></div>
+    <div class="pool" id="pool">
+      <div class="part base" data-part="base" draggable="true">БАЗА</div>
+      <div class="part shaft" data-part="shaft" draggable="true">СТВОЛ</div>
+      <div class="part capital" data-part="capital" draggable="true">КАПИТЕЛЬ</div>
+    </div>
+    <div class="builder-status" id="builderStatus">Собери колонну снизу вверх</div>
+    <button class="builder-reset" id="builderReset">Начать заново</button>
+  </div>
+</section>
 <section id="parthenon">
-  <h2><span class="num">03</span>Парфенон: совершенство, которое невозможно повторить</h2>
+  <h2><span class="num">05</span>Парфенон: совершенство, которое невозможно повторить</h2>
   <p>Парфенон на афинском Акрополе — вершина дорического стиля. Построен в 447–438 годах до н. э. Иктином и Калликратом при участии Фидия.</p>
   <blockquote>Парфенон почти не имеет прямых линий. Колонны слегка наклонены внутрь, стилобат имеет едва заметную кривизну — оптические поправки, компенсирующие искажения зрения.<footer>Принцип оптических поправок</footer></blockquote>
+  <div class="fun-fact"><b>Интересный факт</b>На строительство Парфенона ушло около 13 400 тонн мрамора. Его везли с горы Пентеликон в 16 км от Афин.</div>
   <p>В 1687 году во время осады Афин в храме взорвался пороховой склад, и Парфенон превратился в руину. Но даже руина остаётся эталоном.</p>
-  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Парфенон"></div><figcaption>Парфенон. Афинский Акрополь</figcaption></figure>
+  <figure><div class="frame"><img src="https://images.pexels.com/photos/1687352/pexels-photo-1687352.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Парфенон"></div><figcaption>Парфенон. Афинский Акрополь</figcaption></figure>
 </section>
-
 <section id="erechtheion">
-  <h2><span class="num">04</span>Эрехтейон: асимметрия как высший пилотаж</h2>
+  <h2><span class="num">06</span>Эрехтейон: асимметрия как высший пилотаж</h2>
   <p>Если Парфенон — симметрия и мощь, то Эрехтейон (420–406 до н. э.) — изысканность и игра. Он посвящён Афине и Посейдону.</p>
   <p>Самый знаменитый элемент — портик кариатид: вместо колонн крышу держат шесть женских фигур. Они кажутся лёгкими, но несут тяжесть антаблемента.</p>
-  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1000&q=80" alt="Эрехтейон"></div><figcaption>Портик кариатид Эрехтейона</figcaption></figure>
+  <div class="fun-fact"><b>Интересный факт</b>Кариатиды Эрехтейона — не просто скульптуры. Это настоящие несущие конструкции: каждая статуя выдерживает около 2 тонн перекрытия.</div>
+  <figure><div class="frame"><img src="https://images.pexels.com/photos/161815/pexels-photo-161815.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Эрехтейон"></div><figcaption>Портик кариатид Эрехтейона</figcaption></figure>
 </section>
-
 <section id="theatre">
-  <h2><span class="num">05</span>Театр в Эпидавре: архитектура, которая слышит</h2>
+  <h2><span class="num">07</span>Театр в Эпидавре: архитектура, которая слышит</h2>
   <p>Театр в Эпидавре (340–330 до н. э.) — архитектурный инструмент. Он вмещал 13–14 тысяч зрителей.</p>
   <p>Акустика такова, что с верхних рядов слышно, как актёр разрывает бумагу на сцене. Секрет — в планировке: орхестра — правильный круг диаметром 20 метров.</p>
+  <div class="fun-fact"><b>Интересный факт</b>Древние греки не знали слова «акустика», но рассчитали театр так, что звук доходит до последнего ряда с задержкой всего 0,1 секунды.</div>
   <div class="facts">
     <div class="fact"><b>13–14 тыс.</b><span>зрителей</span><div class="more">Вместимость театра</div></div>
     <div class="fact"><b>20 м</b><span>диаметр орхестры</span><div class="more">Правильный круг в основании</div></div>
     <div class="fact"><b>340–330</b><span>годы до н. э.</span><div class="more">Архитектор Поликлет Младший</div></div>
   </div>
-  <figure><div class="frame"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="Театр"></div><figcaption>Театр в Эпидавре</figcaption></figure>
+  <figure><div class="frame"><img src="https://images.pexels.com/photos/3184070/pexels-photo-3184070.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Театр"></div><figcaption>Театр в Эпидавре</figcaption></figure>
 </section>
-
 <section id="gallery">
-  <h2><span class="num">06</span>Галерея зданий Древней Греции</h2>
+  <h2><span class="num">08</span>Галерея зданий Древней Греции</h2>
   <p>Листайте слайдер — здесь собраны главные памятники греческой архитектуры.</p>
   <div class="gallery">
     <div class="gallery-track" id="galleryTrack">
-      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1000&q=80" alt="Парфенон"><div class="cap">Парфенон · 447–438 до н. э.</div></div>
-      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=1000&q=80" alt="Эрехтейон"><div class="cap">Эрехтейон · 420–406 до н. э.</div></div>
-      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1503152394-c571994fd383?auto=format&fit=crop&w=1000&q=80" alt="Храм Зевса"><div class="cap">Храм Зевса · 470–456 до н. э.</div></div>
-      <div class="gallery-slide"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="Театр в Эпидавре"><div class="cap">Театр в Эпидавре · 340–330 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.pexels.com/photos/1687352/pexels-photo-1687352.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Парфенон"><div class="cap">Парфенон · 447–438 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.pexels.com/photos/161815/pexels-photo-161815.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Эрехтейон"><div class="cap">Эрехтейон · 420–406 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.pexels.com/photos/16281975/pexels-photo-16281975.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Храм Зевса"><div class="cap">Храм Зевса · 470–456 до н. э.</div></div>
+      <div class="gallery-slide"><img src="https://images.pexels.com/photos/3184070/pexels-photo-3184070.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Театр в Эпидавре"><div class="cap">Театр в Эпидавре · 340–330 до н. э.</div></div>
     </div>
     <button class="gallery-nav prev" id="galleryPrev">‹</button>
     <button class="gallery-nav next" id="galleryNext">›</button>
@@ -176,42 +212,116 @@ footer.site{background:linear-gradient(180deg,#0c0a08,#000);padding:60px 30px 50
   <div class="gallery-dots" id="galleryDots"></div>
 </section>
 </main>
-
-<footer class="site">
-  <p>ΑΡΧΙΤΕΚΤΟΝΙΚΗ ΤΗΣ ΑΡΧΑΙΑΣ ΕΛΛΑΔΑΣ</p>
-  <p style="margin-top:10px">Изображения — Unsplash · Свободные лицензии</p>
-</footer>
-
-<button id="toTop" aria-label="Наверх">↑</button>
-
+<footer class="site" style="background:#14110d;border-top:1px solid var(--gold-d);padding:60px 20px;text-align:center">
+  <div style="max-width:600px;margin:0 auto">
+    <div style="font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:28px">Команда проекта</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,11vw,68px);line-height:1;color:var(--gold-l);letter-spacing:.04em;margin-bottom:34px;text-transform:uppercase">Architecture.</div>
+    <div style="font-size:21px;line-height:1.5;margin-bottom:22px;color:var(--txt)">Автор: Ефимова Анастасия Александровна</div>
+    <div style="font-family:'Montserrat',sans-serif;font-size:15px;color:var(--dim);margin-bottom:22px">Ученица 10 Ф класса · ГБОУ Школа № 1501</div>
+    <div style="font-size:20px;line-height:1.5;color:var(--txt)">Руководители: Чайка Олеся Петровна · Кожемяка Никита Сергеевич</div>
+  </div>
+</footer> 
+  <button id="toTop" aria-label="Наверх">↑</button>
 <script>
-const progress=document.getElementById('progress');
-window.addEventListener('scroll',()=>{
-  const h=document.documentElement.scrollHeight-window.innerHeight;
-  progress.style.width=(window.scrollY/h*100)+'%';
-});
 const btn=document.getElementById('toTop');
 window.addEventListener('scroll',()=>btn.classList.toggle('show',window.scrollY>600));
 btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 document.querySelectorAll('.fact').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
+let cur=0;
 const track=document.getElementById('galleryTrack');
 const slides=track.querySelectorAll('.gallery-slide');
 const dots=document.getElementById('galleryDots');
-let cur=0;
 slides.forEach((_,i)=>{
   const d=document.createElement('button');
   if(i===0)d.classList.add('active');
   d.addEventListener('click',()=>go(i));
   dots.appendChild(d);
 });
-const dotEls=dots.querySelectorAll('button');
 function go(i){
   cur=(i+slides.length)%slides.length;
   track.style.transform=`translateX(-${cur*100}%)`;
-  dotEls.forEach((d,idx)=>d.classList.toggle('active',idx===cur));
+  dots.querySelectorAll('button').forEach((d,idx)=>d.classList.toggle('active',idx===cur));
 }
 document.getElementById('galleryPrev').addEventListener('click',()=>go(cur-1));
 document.getElementById('galleryNext').addEventListener('click',()=>go(cur+1));
+const tlData=[
+  {year:'470–456 до н. э.',title:'Храм Зевса в Олимпии',desc:'Классический дорический храм, построенный архитектором Либоном. Внутри стояла 12-метровая статуя Зевса из золота и слоновой кости — одно из семи чудес света.'},
+  {year:'447–438 до н. э.',title:'Парфенон в Афинах',desc:'Вершина дорического стиля. Архитекторы Иктин и Калликрат. Храм почти не имеет прямых линий — все они слегка искривлены ради оптической гармонии.'},
+  {year:'420–406 до н. э.',title:'Эрехтейон на Акрополе',desc:'Асимметричный храм с портиком кариатид. Женские фигуры заменяют колонны и реально несут тяжесть перекрытия.'},
+  {year:'340–330 до н. э.',title:'Театр в Эпидавре',desc:'Архитектор Поликлет Младший. Вмещал 13–14 тысяч зрителей. Акустика такова, что с верхних рядов слышно, как актёр разрывает бумагу.'}
+];
+const tlTrack=document.getElementById('tlTrack');
+const tlFill=document.getElementById('tlFill');
+const tlSlider=document.getElementById('tlSlider');
+const tlCard=document.getElementById('tlCard');
+let tlPoints=[];
+tlData.forEach((d,i)=>{
+  const p=document.createElement('div');
+  p.className='tl-point';
+  p.style.left=(i/(tlData.length-1)*100)+'%';
+  p.addEventListener('click',()=>{tlSlider.value=i;updateTimeline(i);});
+  tlTrack.appendChild(p);
+  tlPoints.push(p);
+});
+function updateTimeline(i){
+  const d=tlData[i];
+  tlCard.innerHTML=`<div class="tl-year">${d.year}</div><div class="tl-title">${d.title}</div><div class="tl-desc">${d.desc}</div>`;
+  tlFill.style.width=(i/(tlData.length-1)*100)+'%';
+  tlPoints.forEach((p,idx)=>p.classList.toggle('active',idx===i));
+}
+tlSlider.addEventListener('input',e=>updateTimeline(+e.target.value));
+updateTimeline(0);
+const columnArea=document.getElementById('columnArea');
+const pool=document.getElementById('pool');
+const status=document.getElementById('builderStatus');
+const order=['base','shaft','capital'];
+let placed=[];
+function renderColumn(){
+  columnArea.innerHTML='';
+  order.forEach(type=>{
+    if(placed.includes(type)){
+      const el=document.createElement('div');
+      el.className='part '+type;
+      el.textContent=type==='base'?'БАЗА':type==='shaft'?'СТВОЛ':'КАПИТЕЛЬ';
+      columnArea.appendChild(el);
+    }
+  });
+  pool.querySelectorAll('.part').forEach(p=>{
+    p.classList.toggle('placed',placed.includes(p.dataset.part));
+  });
+}
+function tryPlace(type){
+  const expected=order[placed.length];
+  if(type===expected){
+    placed.push(type);
+    status.textContent='Отлично! Теперь следующая часть.';
+    renderColumn();
+    if(placed.length===3){
+      status.textContent='Колонна собрана! Это дорический ордер.';
+      status.style.color='var(--gold-l)';
+    }
+  }else{
+    status.textContent='Не та часть. Нужна: '+(expected==='base'?'БАЗА':expected==='shaft'?'СТВОЛ':'КАПИТЕЛЬ');
+    status.style.color='#d8a0a0';
+  }
+}
+pool.querySelectorAll('.part').forEach(p=>{
+  p.addEventListener('click',()=>tryPlace(p.dataset.part));
+  p.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',p.dataset.part));
+});
+columnArea.addEventListener('dragover',e=>e.preventDefault());
+columnArea.addEventListener('drop',e=>{
+  e.preventDefault();
+  const type=e.dataTransfer.getData('text/plain');
+  if(type) tryPlace(type);
+});
+document.getElementById('builderReset').addEventListener('click',()=>{
+  placed=[];
+  status.textContent='Собери колонну снизу вверх';
+  status.style.color='var(--gold-l)';
+  renderColumn();
+});
+renderColumn();
 </script>
 </body>
 </html>
