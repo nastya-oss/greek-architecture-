@@ -3,68 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Архитектура Древней Греции</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<title>ΑΡΧΙΤΕΚΤΟΝΙΚΗ — Архитектура Древней Греции</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0a08;--gold:#c9a227;--gold-l:#e8c96a;--gold-d:#8a6d1f;--txt:#e8e0d0;--dim:#b8ad99;--line:rgba(201,162,39,.25)}
+:root{--black:#0c0a08;--dark:#14110d;--gold:#c9a227;--gold-light:#e8c96a;--gold-dark:#8a6d1f;--marble:#e8e0d0;--marble-dim:#b8ad99;--line:rgba(201,162,39,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.7;overflow-x:hidden}
-#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--gold);z-index:100;transition:width .1s}
+body{background:var(--black);color:var(--marble);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.75;overflow-x:hidden}
+#progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));z-index:100}
 .meander{height:24px;background:repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 8px,var(--gold) 8px 12px,transparent 12px 16px,var(--gold) 16px 18px,transparent 18px 24px);opacity:.6}
-header.hero{position:relative;min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-header.hero .bg{position:absolute;inset:0;background:linear-gradient(rgba(12,10,8,.7),rgba(12,10,8,.85)),url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80') center/cover;z-index:-1}
-.hero-kicker{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.4em;color:var(--gold-l);margin-bottom:20px}
-header.hero h1{font-size:clamp(36px,7vw,76px);line-height:1.1;margin-bottom:20px;background:linear-gradient(180deg,#fff,var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header.hero .sub{font-size:20px;color:var(--dim);font-style:italic;max-width:600px;margin:0 auto}
-nav.toc{max-width:800px;margin:40px auto;padding:0 20px}
-nav.toc .inner{background:#14110d;border:1px solid var(--line);padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.8)}
-nav.toc h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-bottom:20px}
-nav.toc ol{list-style:none;counter-reset:toc}
-nav.toc li{counter-increment:toc;margin:12px 0;padding-left:40px;position:relative}
-nav.toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;color:var(--gold);font-family:'Montserrat',sans-serif;font-size:12px}
-nav.toc a{color:var(--txt);text-decoration:none;font-size:20px;transition:color .3s}
-nav.toc a:hover{color:var(--gold-l)}
-main{max-width:860px;margin:0 auto;padding:0 20px 80px}
-section{padding:50px 0;border-bottom:1px solid var(--line)}
-h2{font-size:34px;line-height:1.2;margin-bottom:20px}
-h2 .num{display:block;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
-p{margin-bottom:18px;color:#d8cfbe}
-p.lead{font-size:21px;font-style:italic;border-left:2px solid var(--gold);padding-left:20px}
-b{color:var(--gold-l)}
-figure{margin:30px 0}
-figure .frame{padding:12px;background:#1a1610;border:1px solid var(--gold-d)}
-figure img{width:100%;display:block;border-radius:2px}
-figcaption{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim);margin-top:10px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}
-.fact{background:#14110d;border:1px solid var(--line);padding:16px;cursor:pointer}
-.fact b{display:block;font-size:26px;color:var(--gold-l)}
-.fact span{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--dim)}
-.fact .more{display:none;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold-l);margin-top:8px}
+.col{position:fixed;top:0;bottom:0;width:58px;z-index:40;pointer-events:none;background:linear-gradient(90deg,#1a1610,#2a2418 8%,#3d3424 20%,#4a3f2c 30%,#3d3424 40%,#2a2418 55%,#1a1610 70%,#2a2418 82%,#3d3424 92%,#1a1610)}
+.col.left{left:0;border-right:1px solid var(--gold-dark)}
+.col.right{right:0;border-left:1px solid var(--gold-dark)}
+.col::before,.col::after{content:"";position:absolute;left:-8px;right:-8px;height:50px;background:linear-gradient(180deg,#4a3f2c,#2a2418 50%,#1a1610);border:2px solid var(--gold-dark)}
+.col::before{top:0}.col::after{bottom:0}
+@media(max-width:1200px){.col{display:none}}
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+header.hero .bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.8) 0%,rgba(12,10,8,.35) 40%,rgba(12,10,8,.9) 100%),url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1600&q=80') center/cover;z-index:-1}
+.hero-kicker{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-light);margin-bottom:24px}
+header.hero h1{font-size:clamp(38px,7vw,82px);line-height:1.05;font-weight:700;margin-bottom:24px;background:linear-gradient(180deg,#fff 0%,var(--marble) 50%,var(--gold-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header.hero .sub{font-size:clamp(17px,2.3vw,22px);color:var(--marble-dim);font-style:italic;max-width:680px;margin:0 auto}
+.hero-divider{width:120px;height:2px;margin:32px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.hero-divider::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:14px;background:var(--black);padding:0 12px}
+.scroll-hint{margin-top:40px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);opacity:.8}
+nav.toc{max-width:900px;margin:0 auto;padding:50px 30px;position:relative;z-index:3}
+nav.toc .inner{background:linear-gradient(135deg,rgba(20,17,13,.95),rgba(30,25,18,.95));border:1px solid var(--line);padding:36px 40px;position:relative;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+nav.toc .inner::before,nav.toc .inner::after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--gold)}
+nav.toc .inner::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+nav.toc .inner::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+nav.toc h3{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;text-align:center}
+nav.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 32px}
+nav.toc li{counter-increment:toc;position:relative;padding-left:44px}
+nav.toc li::before{content:counter(toc,decimal-leading-zero);position:absolute;left:0;top:0;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold);padding-top:5px}
+nav.toc a{color:var(--marble);text-decoration:none;font-size:18px;display:block;padding:4px 0}
+nav.toc a:hover{color:var(--gold-light)}
+main{max-width:860px;margin:0 auto;padding:0 30px 80px;position:relative;z-index:2}
+section{padding:70px 0;position:relative}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700;margin-bottom:28px}
+h2 .num{display:block;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:12px}
+p{margin-bottom:22px;color:#d8cfbe}
+p.lead{font-size:22px;color:var(--marble);font-style:italic;border-left:2px solid var(--gold);padding-left:24px;margin-bottom:28px}
+b{color:var(--gold-light)}
+figure{margin:40px 0}
+figure .frame{padding:16px;background:linear-gradient(135deg,#2a2418 0%,#1a1610 50%,#2a2418 100%);border:1px solid var(--gold-dark);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
+figure img{width:100%;height:auto;display:block;border-radius:3px}
+figcaption{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--marble-dim);margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:32px 0}
+.fact{background:linear-gradient(135deg,rgba(30,25,18,.9),rgba(20,17,13,.9));border:1px solid var(--line);padding:22px 20px;cursor:pointer}
+.fact b{display:block;font-size:32px;color:var(--gold-light);margin-bottom:6px;font-weight:700}
+.fact span{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--marble-dim)}
+.fact .more{display:none;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold-light);margin-top:10px}
 .fact.open .more{display:block}
-blockquote{margin:30px 0;padding:24px;background:#14110d;border-left:3px solid var(--gold);font-size:20px;font-style:italic}
-blockquote footer{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--gold);margin-top:10px;text-transform:uppercase;letter-spacing:.2em}
-ul.points{list-style:none;margin:20px 0}
-ul.points li{padding-left:25px;position:relative;margin:10px 0}
-ul.points li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:10px;top:6px}
-.gallery{position:relative;margin:30px 0;border:1px solid var(--gold-d);overflow:hidden}
-.gallery-track{display:flex;transition:transform .5s}
+blockquote{margin:44px 0;padding:40px 44px 36px;background:linear-gradient(135deg,rgba(30,25,18,.95),rgba(20,17,13,.95));border:1px solid var(--line);border-left:3px solid var(--gold);font-size:22px;font-style:italic;line-height:1.6}
+blockquote footer{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-top:20px}
+ul.points{list-style:none;padding:0;margin:28px 0}
+ul.points li{position:relative;padding-left:36px;margin:14px 0;color:#d8cfbe}
+ul.points li::before{content:"◆";position:absolute;left:0;top:6px;color:var(--gold);font-size:12px}
+.gallery{position:relative;margin:44px 0;border:1px solid var(--gold-dark);background:#0c0a08;overflow:hidden}
+.gallery-track{display:flex;transition:transform .7s}
 .gallery-slide{min-width:100%;position:relative}
-.gallery-slide img{width:100%;height:320px;object-fit:cover;display:block}
-.gallery-slide .cap{position:absolute;bottom:0;left:0;right:0;padding:30px 20px 12px;background:linear-gradient(transparent,#000);font-family:'Montserrat',sans-serif;font-size:12px}
-.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(0,0,0,.7);color:var(--gold);font-size:20px;cursor:pointer}
-.gallery-nav.prev{left:10px}.gallery-nav.next{right:10px}
-.gallery-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.gallery-slide img{width:100%;height:460px;object-fit:cover;display:block}
+.gallery-slide .cap{position:absolute;bottom:0;left:0;right:0;padding:40px 30px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-family:'Montserrat',sans-serif;font-size:13px}
+.gallery-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(12,10,8,.7);color:var(--gold);font-size:20px;cursor:pointer}
+.gallery-nav.prev{left:20px}.gallery-nav.next{right:20px}
+.gallery-dots{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .gallery-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer}
 .gallery-dots button.active{background:var(--gold)}
-#toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#14110d;color:var(--gold);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+#toTop{position:fixed;right:26px;bottom:26px;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 30% 30%,#2a2418,#14110d);color:var(--gold);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:.4s;z-index:60}
 #toTop.show{opacity:1;pointer-events:auto}
-footer.site{text-align:center;padding:40px 20px;border-top:1px solid var(--gold-d);font-family:'Montserrat',sans-serif;font-size:12px;color:var(--dim)}
+footer.site{background:linear-gradient(180deg,#0c0a08,#000);padding:60px 30px 50px;text-align:center;border-top:1px solid var(--gold-dark);font-family:'Montserrat',sans-serif;font-size:12px;color:var(--marble-dim)}
 </style>
 </head>
 <body>
 
 <div id="progress"></div>
+<div class="col left"></div>
+<div class="col right"></div>
 
 <header class="hero">
   <div class="bg"></div>
@@ -72,6 +86,8 @@ footer.site{text-align:center;padding:40px 20px;border-top:1px solid var(--gold-
     <div class="hero-kicker">ΑΡΧΙΤΕΚΤΟΝΙΚΗ · ΑΝΤΙΚΟΤΗΤΑ</div>
     <h1>Архитектура Древней Греции</h1>
     <p class="sub">Как камень научился мыслить. Ордера, Парфенон, Эрехтейон и театр в Эпидавре.</p>
+    <div class="hero-divider"></div>
+    <div class="scroll-hint">Листайте вниз</div>
   </div>
 </header>
 
